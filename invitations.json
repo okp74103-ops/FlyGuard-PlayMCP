@@ -1,0 +1,12 @@
+{
+  "invitations": [
+    {
+      "id": "visitor-1",
+      "key_sha256": "255d53b8636aa22115a02592f274fd837336560accd2cce449f0295760d93002"
+    },
+    {
+      "id": "visitor-2",
+      "key_sha256": "d60c5f8c3753482f6e0133fdce26b4c9b9a66a160b87a7d912f2cdd0740a662f"
+    }
+  ]
+}

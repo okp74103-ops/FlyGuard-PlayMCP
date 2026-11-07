@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.local-state/
+.env
+*.sqlite3*
+invitation-keys.txt

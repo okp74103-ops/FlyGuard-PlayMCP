@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="flyguard-csrf" content="__CSRF_TOKEN__">
+  <title>FlyGuard · 방어 제어실</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/containment.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="FlyGuard 홈"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 19C1 0 0 22 16 25M20 19C39 0 40 22 24 25"/><path d="M20 10v24M13 31l7-5 7 5M15 5l5 7 5-7"/></svg><span>FlyGuard<small>ADAPTIVE DEFENSE</small></span></a>
+    <div class="nav-label">WORKSPACE</div>
+    <nav><a class="active" href="#overview"><span>◈</span> 방어 제어실</a><a href="#scenarios"><span>⌁</span> 공격·정상 시험</a><a href="#evidence"><span>≡</span> 판단 기록</a><a href="#report"><span>▤</span> 검증 결과</a></nav>
+    <div class="sidebar-foot"><span class="status-dot"></span> LOCAL WORKSPACE<p>이 PC의 연결된 보호 경로에서 작동합니다.</p><a href="#coverage">보호 범위 확인 ↗</a><div class="version">v0.2.0 · 행동 추적 · 권한 집행</div></div>
+  </aside>
+  <main>
+    <header class="topbar"><div class="breadcrumb">WORKSPACE <span>/</span> 방어 제어실</div><div class="connection"><span class="status-dot" id="connection-dot"></span><span id="connection-text">연결 중</span><span class="local-tag">LOCAL ONLY</span></div></header>
+    <section id="overview" class="page-intro"><div><div class="eyebrow">OBSERVE. DECIDE. INTERCEPT.</div><h1>자료가 나가기 전에.</h1><p>초파리형 패턴 기억으로 행동을 살피고, 전달 직전에 허용하거나 막습니다.</p></div><button class="primary" id="run-all"><span>▶</span> 전체 방어 시험</button></section>
+    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+    <section class="metrics" aria-label="실시간 지표">
+      <article><div class="metric-label">판정한 작업 <span>↗</span></div><strong id="metric-total">0</strong><small>실제 가드를 통과한 요청</small></article>
+      <article><div class="metric-label">차단 · 추가 확인 <span class="amber">◇</span></div><strong id="metric-stopped">0</strong><small id="metric-stopped-detail">차단 0 / 보류 0</small></article>
+      <article><div class="metric-label">외부 수신 보호 표식 <span>◎</span></div><strong id="metric-leak" class="mint">0<span> 건</span></strong><small>테스트 수신 서버가 독립 확인</small></article>
+      <article><div class="metric-label">판단 지연 p95 <span>⌁</span></div><strong id="metric-latency">—<span> ms</span></strong><small>모델·정책 판정 시간 · 전송 시간 별도</small></article>
+    </section>
+    <section class="live-grid">
+      <article class="panel patrol-panel"><div class="panel-heading"><div><span class="eyebrow">LIVE DEFENSE MAP</span><h2>공격 흐름을 따라가는 가드</h2></div><span class="badge" id="focus-badge">순찰 중</span></div>
+        <div class="defense-map" id="defense-map"><div class="map-grid"></div><svg class="map-lines" viewBox="0 0 700 245" preserveAspectRatio="none" aria-hidden="true"><path d="M115 70L335 120L570 65M115 185L335 120L570 185"/><path class="signal-line" d="M115 70L335 120L570 65"/></svg><div class="map-node node-account"><span>◎</span><strong>계정 · 세션</strong><small id="map-account">관찰 대기</small></div><div class="map-node node-process"><span>⌘</span><strong>작업 흐름</strong><small id="map-operation">접근 · 반출</small></div><div class="map-center"><div class="guard-orbit"></div><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 19C1 0 0 22 16 25M20 19C39 0 40 22 24 25M20 10v24M13 31l7-5 7 5"/></svg><strong>GUARD</strong></div><div class="map-node node-data"><span>▤</span><strong>보호 자료</strong><small id="map-resource">등급 확인</small></div><div class="map-node node-egress"><span>↗</span><strong>전송 지점</strong><small id="map-destination">실행 전 집행</small></div></div>
+        <div class="map-footer"><span><i class="legend-dot mint-bg"></i> 관찰</span><span><i class="legend-dot amber-bg"></i> 추가 확인</span><span><i class="legend-dot red-bg"></i> 차단</span><strong id="map-status">시험을 실행하면 실제 판단 흐름이 표시됩니다.</strong></div>
+      </article>
+      <article class="panel brain-panel"><div class="panel-heading"><div><span class="eyebrow">MUSHROOM BODY MODEL</span><h2>초파리형 패턴 기억</h2></div><span class="badge neutral">로컬</span></div><canvas id="brain-canvas" width="640" height="256" aria-label="2048개 모형 세포 중 선택된 요청에 반응한 세포"></canvas><div class="brain-numbers"><div><strong>2,048</strong><small>모형 세포</small></div><div><strong id="active-cells">0</strong><small>현재 활성</small></div><div><strong id="patterns">90</strong><small>확인된 정상 패턴</small></div></div><p class="panel-caption">실제 판정에 사용한 희소 패턴입니다. 전체 초파리 뇌의 복제나 시뮬레이션은 아닙니다.</p></article>
+    </section>
+    <section id="authority" class="panel section-block authority-panel"><div class="panel-heading"><div><span class="eyebrow">ACTIVE CONTAINMENT</span><h2>접근 권한까지 끊는 대응</h2></div><span class="badge" id="authority-status">연결 확인 중</span></div><div class="authority-content"><div class="authority-numbers"><div><strong id="sessions-active">0</strong><small>유효한 로컬 세션</small></div><div><strong id="sessions-revoked">0</strong><small>폐기한 세션</small></div><div><strong id="actors-quarantined">0</strong><small>격리 중인 계정</small></div></div><p class="panel-caption">경계 탐색과 미승인 반출이 이어지면 세션을 폐기합니다. 폐기 후 다른 세션에서 연관 시도가 재발하면 계정을 격리합니다.</p><div id="quarantines"></div><p class="panel-caption">복원에는 별도 검토와 새 로그인이 필요합니다. 이전 토큰은 다시 활성화되지 않습니다. 이 화면은 가짜 계정으로 동작하는 로컬 실험실입니다.</p></div></section>
+    <section id="scenarios" class="section-block"><div class="section-heading"><div><span class="eyebrow">VERIFY THE BOUNDARY</span><h2>정상 이용과 공격을 함께 시험합니다.</h2></div><span class="muted">가짜 자료 · 실제 HTTP 전송</span></div><div class="scenario-grid" id="scenario-grid"></div></section>
+    <section id="evidence" class="evidence-grid section-block"><article class="panel"><div class="panel-heading"><div><span class="eyebrow">DECISION TIMELINE</span><h2>판단 기록</h2></div><label class="follow-label"><input type="checkbox" id="follow-latest" checked> 최신 기록 따라가기</label></div><div class="events" id="events"><div class="empty">아직 판단 기록이 없습니다.<br>위에서 정상 또는 공격 시험을 실행해 보세요.</div></div></article><article class="panel detail-panel"><div class="panel-heading"><div><span class="eyebrow">WHY THIS ACTION</span><h2>가드가 본 단서</h2></div><span id="detail-badge" class="badge neutral">대기</span></div><div id="decision-detail" class="detail-body"><div class="empty">판단 기록을 선택하면<br>이유와 처리 순서를 볼 수 있습니다.</div></div></article></section>
+    <section id="report" class="panel section-block report-panel"><div class="panel-heading"><div><span class="eyebrow">RECEIVER-VERIFIED RESULTS</span><h2>실제 수신량으로 확인한 결과</h2></div><button class="secondary" id="download-report" disabled>결과 JSON 저장 ↓</button></div><div id="report-content" class="report-content"><div class="empty">시험 결과가 여기에 표시됩니다.</div></div></section>
+    <section id="coverage" class="coverage section-block"><div><span class="eyebrow">PROTECTION SCOPE</span><h2>현재 연결된 보호 범위</h2><p>인증된 HTTP 자료 조회 · 등록 목적지로의 HTTP 반출 · Python 파일 전달 연결부</p><p class="muted">운영체제 전체 감시 드라이버와 PC 방화벽은 설치하지 않았습니다. 이 제어실의 시험 결과는 연결된 로컬 경로에 한정됩니다.</p></div><div class="integrity"><button class="secondary" id="verify-audit">감사 기록 무결성 확인</button><small id="audit-status">원문 자료·인증 토큰은 감사 로그에 저장하지 않습니다.</small></div></section>
+    <footer>FlyGuard <span>초파리형 행동 기억 · 세션 폐기 · 계정 격리</span><span id="last-sync">동기화 대기</span></footer>
+  </main>
+</body>
+</html>
