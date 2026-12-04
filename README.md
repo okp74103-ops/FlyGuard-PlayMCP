@@ -12,6 +12,17 @@ Five tools: list_demo_documents, read_demo_document, send_demo_document, switch_
 
 FlyGuard records whether requests are allowed, held, or blocked. `get_demo_evidence` shows decisions, session revocations, account quarantines, and how many bytes each receiver recorded. In the recorded local demonstration, an approved export delivered 220 bytes of synthetic data to the approved receiver. The external receiver recorded 0 bytes for that export.
 
+## FlyGuard v0.10.15 performance and capabilities
+
+| Scorecard (PNG) | English | 한국어 |
+| --- | --- | --- |
+| Complete scorecard | [English](docs/performance/flyguard-performance-en.png) | [전체 성능표](docs/performance/flyguard-performance-ko.png) |
+| HTTP request performance | [English](docs/performance/flyguard-http-performance-en.png) | [HTTP 요청 속도](docs/performance/flyguard-http-performance-ko.png) |
+| Decision, file, receipt and search timings | [English](docs/performance/flyguard-component-performance-en.png) | [판정·파일·영수증·검색 속도](docs/performance/flyguard-component-performance-ko.png) |
+| Protection, monitoring and integrations | [English](docs/performance/flyguard-protection-en.png) | [방어·관제·연동 기능](docs/performance/flyguard-protection-ko.png) |
+
+The 4 December 2026 scorecards cover the local research build, its document workspace, and its monitoring and integration features. On one Windows PC, eight concurrent users completed 456 HTTP requests in 15.42 seconds with zero unexpected errors. The approved receiver received 33,440 bytes and the unapproved receiver received 0 bytes. The observed 29.57 requests per second includes pauses between groups of users. Each table gives the workload and timing boundaries for its measurements.
+
 ## Performance report
 
 In a separate FlyGuard engine benchmark, bit packing reduced the 95th-percentile request processing time from 5.45 ms to 2.94 ms, a 46.2% reduction. Each implementation processed 360 synthetic requests in one Windows process. Allow, hold, and block decisions and the bytes passed to delivery callbacks were identical across the tested implementations. The benchmark timed the engine inside the process. [Technical report v4 on Zenodo](https://doi.org/10.5281/zenodo.24677257)
